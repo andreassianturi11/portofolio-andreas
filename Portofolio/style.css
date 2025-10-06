@@ -1,0 +1,534 @@
+/* ==================================== */
+/* 1. Pengaturan Dasar (Global Reset)   */
+/* ==================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variabel Tema (Gaya Cerah untuk Konten) */
+:root{
+  --bg-light: #f6f8fb;
+  --card-light: #ffffff;
+  --accent-blue: #1e62d0;      /* Biru untuk hover, sesuai video */
+  --text-dark: #0f172a;
+  --muted-text: #64748b;
+  --radius: 12px;
+  --container-width: 1100px;
+  --shadow: 0 4px 12px rgba(15,23,42,0.06);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark); 
+    /* Ganti background warna putih dengan gambar */
+    background-image: url('background.png'); 
+    background-size: 100% 100vh;
+    background-position: center; /* Tengah-kan gambar */
+    background-color: #000; /* Pastikan tidak ada warna putih yang mengganggu */ 
+    background-attachment: fixed;
+}
+
+.container{
+  width: calc(100% - 2rem);
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+/* ==================================== */
+/* 2. Styling Header (Gaya Gelap Beranda) */
+/* ==================================== */
+.dark-header {
+    background-color: #000; /* Hitam Pekat */
+    color: #fff;
+    padding: 1rem 30px;
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: fixed; 
+    top: 0;
+    z-index: 1000;
+}
+
+.site-title, .dark-header a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+.dark-header ul { list-style: none; }
+.dark-header ul li { display: inline-block; margin-left: 25px; }
+.dark-header a:hover { color: #ccc; }
+
+
+/* ==================================== */
+/* 3. Styling Hero Section (DARK & DYNAMIC) */
+/* ==================================== */
+.dark-hero {
+    position: relative; 
+    min-height: 100vh; 
+    color: #fff; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 60px; 
+}
+
+/* Penempatan Wadah Animasi */
+#particles-js {
+    position: absolute; 
+    width: 100%;
+    height: 100%;
+    background-color: #000; /* Hitam Pekat */
+    top: 0;
+    left: 0;
+    z-index: 1; 
+}
+
+/* Konten Teks dan Foto (di atas animasi) */
+.profile-info {
+    position: relative;
+    z-index: 5; 
+    padding: 20px;
+}
+
+.profile-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+    border: 3px solid #fff; 
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.dark-hero h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 4rem; 
+    margin-bottom: 5px;
+    color: #fff;
+    line-height: 1;
+}
+
+.dark-hero .subtitle {
+    font-size: 1.5rem;
+    color: #e0e0e0;
+    margin-bottom: 20px; /* Kurangi margin */
+    font-weight: 300;
+}
+
+/* BARU: Motto di Hero Section */
+.hero-motto {
+    font-size: 1.1rem;
+    color: #ffffff; /* Warna Emas */
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+/* Styling Ikon Media Sosial (Dihapus dari sini, dipindahkan ke #contact) */
+.social-icons { margin-top: 20px; }
+.social-icons a {
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0 12px;
+    transition: color 0.3s;
+}
+.social-icons a:hover { color: #ffd700; }
+
+/* ==================================== */
+/* 4. Styling Bagian Konten (Gaya Card) */
+/* ==================================== */
+/* ==================================================== */
+/* BARU: Styling Bagian Tentang Saya (Foto Kiri Bulat, Teks Kanan) */
+/* ==================================================== */
+.about-flex-container {
+    display: grid;
+    /* Rasio kolom: 0.7fr untuk foto, 2fr untuk teks */
+    grid-template-columns: 0.7fr 2fr; 
+    gap: 2rem;
+    align-items: stretch; /* MEMBUAT KEDUA KOLOM MEMILIKI TINGGI YANG SAMA */
+    padding: 2rem; 
+    background: var(--card-light); 
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* Wadah Foto (untuk menampung gambar bulat) */
+.about-photo-wrapper {
+    /* Wadah akan meregang setinggi kolom kanan */
+    text-align: center;
+    display: flex;
+    flex-direction: column; /* Pusatkan gambar secara vertikal */
+    justify-content: center; /* Pusatkan gambar secara vertikal */
+    align-items: center; /* Pusatkan gambar secara horizontal */
+    
+    /* Hapus gaya kotak, kita akan membuatnya menjadi wadah untuk lingkaran di tengah */
+    background: transparent; 
+    padding: 0;
+    box-shadow: none;
+}
+
+/* Gambar Profil itu sendiri (diatur agar bulat dan berukuran tetap) */
+.about-me-photo {
+    /* Ukuran tetap untuk gambar bulat (misal: 200x200px) */
+    width: 250px; 
+    height: 250px;
+    object-fit: cover; 
+    border-radius: 50%; /* Membuat gambar menjadi bulat */
+    /* Menambahkan sedikit gaya untuk menonjolkan lingkaran */
+    border: 5px solid var(--accent-blue);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Wadah Deskripsi: biarkan default (hanya ganti ini jika ada) */
+.about-description-wrapper .card {
+    /* Hapus bayangan/padding/background dari kartu agar menyatu dengan background kontainer utama */
+    box-shadow: none; 
+    padding: 0; 
+    background: transparent; 
+}
+
+/* Styling untuk list keahlian */
+.skills-list-inline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 0.75rem 1.5rem; 
+}
+.skills-list-inline li {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+.skills-list-inline li i {
+    margin-right: 0.5rem;
+    color: var(--accent-blue);
+}
+
+.section{ padding: 3rem 0; }
+.section-title{
+  font-size:1.9rem; /* Ukuran judul lebih besar */
+  margin:0 0 1.5rem 0;
+  text-align:left;
+  color: #ffffff !important;
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 3px solid var(--accent-blue);
+}
+.main-content {
+    background-color: transparent; 
+    padding-top: 4rem; 
+    position: relative; 
+    overflow: hidden; 
+    margin-top: 80px; 
+    border-top: none !important; 
+}
+
+/* BARU: Tata Letak Tentang Saya (Sederhana) */
+.bio-container {
+    background-color: var(--card-light);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.bio-container p {
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+.bio-container p:last-child {
+    margin-bottom: 0;
+}
+.bio-container .muted {
+    color: var(--muted-text);
+    font-style: italic;
+}
+
+/* REVISI: Grid Pengalaman (1 kolom, rata kiri) */
+.single-col-grid {
+    display: grid;
+    /* Maks 500px, didorong ke kiri */
+    grid-template-columns: minmax(0, 500px); 
+    justify-content: flex-start; 
+}
+
+
+/* Perubahan: Grid 3 Kolom untuk Pendidikan (SD, SMP, SMK) */
+.three-col-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom sebaris */
+    gap:1.5rem;
+}
+
+/* Grid default (2 kolom) untuk Sertifikat */
+.cards-grid{
+  display:grid;
+  grid-template-columns:1fr; /* Default mobile */
+  gap:1.5rem;
+}
+
+.card{
+  background:var(--card-light);
+  padding:1.5rem;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  text-align:left;
+  position:relative; /* Penting untuk efek hover */
+  overflow:hidden; /* Penting untuk efek hover */
+  z-index:10;
+  transition: transform 0.2s ease-out;
+}
+.card h3{ color:var(--text-dark); margin-bottom:0.25rem; font-size:1.25rem;}
+.card .muted{ color:var(--muted-text); font-size:0.95rem; margin-bottom:1rem; }
+.card p{ color:var(--text-dark); }
+
+
+/* =========== EFEK HOVER BIRU INTERAKTIF =========== */
+.interactive-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 98, 255, 0.2);
+}
+.interactive-card:hover h3,
+.interactive-card:hover p,
+.interactive-card:hover .muted {
+    color: #ffffff !important; 
+    transition: color 0.3s ease-out;
+}
+
+.interactive-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%; 
+    height: 100%;
+    background-color: rgba(30,98,208, 0.90); 
+    transition: width 0.3s ease-out, left 0.3s ease-out; 
+    z-index: -1; 
+}
+
+.interactive-card:hover::before {
+    width: 100%; 
+    left : 0;
+    
+}
+.interactive-card:not(:hover)::before {
+    width: 0%; 
+    left : 100;
+    
+}
+.interactive-card > * {
+    position: relative;
+    z-index: 2;
+}
+/* ==================================================== */
+
+
+/* REVISI: Hobi grid (4 Kolom di Tengah) */
+.hobby-grid{
+  display:grid;
+  /* 4 kolom, lebar max 150px untuk masing-masing */
+  grid-template-columns: repeat(4, minmax(0, 150px)); 
+  gap:1.5rem;
+  margin-top:1.5rem;
+  justify-content: center; /* Pusatkan Hobi */
+}
+.hobby{
+  background:var(--card-light);
+  padding:1.5rem;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  transition: transform 0.2s ease-out;
+}
+.hobby:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(30,98,208, 0.3);
+}
+.hobby-icon{
+  color:var(--accent-blue);
+  margin-bottom:0.5rem;
+  font-size:2.5rem !important;
+}
+.hobby-label{ font-weight:600; color:var(--muted-text); }
+
+
+/* ==================================================== */
+/* REVISI: Kontak Section (Lebih Cantik/Rapi) */
+/* ==================================================== */
+.contact-section {
+    background-color: var(--card-light); 
+    text-align: center; 
+    padding: 3.5rem 0; 
+    border-radius: var(--radius);
+    margin-top: 3rem; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+}
+
+/* Judul dan Teks Utama Kontak */
+.contact-section .section-title {
+    display: block !important;
+    text-align: center !important; 
+    color: var(--text-dark) !important; 
+    border-bottom: 3px solid var(--accent-blue);
+    width: fit-content;
+    margin: 0 auto 1.5rem auto;
+    padding-bottom: 5px;
+}
+
+.contact-info p {
+    font-size: 1.15rem; 
+    margin-bottom: 2.5rem; 
+    color: var(--muted-text);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Kontainer Ikon Kontak yang dipusatkan */
+.centered-social-icons {
+    display: flex;
+    justify-content: center; /* KUNCI: Pusatkan ikon */
+    align-items: center;
+    gap: 30px; /* Jarak antar ikon */
+    max-width: 500px; /* Batasi lebar agar tetap di tengah */
+    margin: 0 auto;
+}
+
+/* Styling Ikon */
+.contact-info .social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px; /* Lebar area ikon */
+    height: 60px; /* Tinggi area ikon */
+    border-radius: 50%; /* Membuat latar belakang ikon bulat */
+    background-color: #f0f4f8; /* Latar belakang ikon */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    text-decoration: none; /* Hapus garis bawah */
+}
+
+/* Efek Hover Cantik pada Ikon */
+.contact-info .social-icons a:hover {
+    transform: translateY(-5px) scale(1.1); /* Sedikit terangkat dan membesar */
+    background-color: var(--accent-blue); /* Latar belakang ikon menjadi biru */
+    box-shadow: 0 10px 20px rgba(30, 98, 208, 0.3); /* Bayangan biru yang kuat */
+}
+
+/* Warna Ikon */
+.contact-info .social-icons i {
+    font-size: 2.5rem; /* Ukuran ikon */
+    color: var(--accent-blue); /* Warna ikon default */
+    transition: color 0.3s;
+}
+
+/* Warna Ikon Menjadi Putih saat Hover */
+.contact-info .social-icons a:hover i {
+    color: #fff; 
+}
+
+/* Styling Khusus untuk link Email agar terlihat menonjol */
+.email-link {
+    font-weight: 600;
+    border: 1px solid var(--accent-blue);
+}
+.email-link:hover {
+    background-color: var(--accent-blue);
+    color: #fff !important;
+}
+.email-link:hover i {
+    color: #fff;
+}
+.certificate-thumbnail {
+    width: 100%; /* Gambar mengisi seluruh lebar kartu */
+    height: auto;
+    margin-top: 10px; /* Jarak dari teks di atasnya */
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Bayangan lembut agar gambar menonjol */
+    object-fit: cover;
+    transition: transform 0.3s ease-out;
+}
+
+
+/* Footer */
+.site-footer{
+  padding:1.5rem 0;
+  margin-top:2rem;
+  border-top:1px solid rgba(2,6,23,0.04);
+  background-color: #000;
+  text-align:center;
+  color: #fff;
+}
+.footer-inner{ display:flex; justify-content:center; align-items:center; }
+.site-footer p {
+    color: #fff;
+}
+/* ====== Responsif ====== */
+@media (min-width: 769px){
+  /* Pendidikan dan Sertifikat (2 kolom) untuk Desktop */
+  .cards-grid{ grid-template-columns: repeat(2, 1fr); } 
+  .three-col-grid{ grid-template-columns: repeat(3, 1fr); } 
+  .single-col-grid{ grid-template-columns: 1fr; } 
+  
+  /* Hobi (4 Kolom di Tengah) untuk Desktop */
+  .hobby-grid{ grid-template-columns: repeat(4, minmax(0, 150px)); } 
+  .section-title{ font-size:1.9rem; }
+  
+  /* Kontak (Tata Letak Sebaris Rapi) */
+  .centered-social-icons {
+      flex-direction: row; 
+      max-width: 550px;
+  }
+}
+
+@media (max-width: 768px){
+    .dark-header { flex-direction: column; position: static; padding: 15px 15px; }
+    .dark-hero { min-height: 80vh; }
+    .dark-hero h1 { font-size: 2.8rem; }
+    .dark-hero .subtitle { font-size: 1.2rem; }
+    
+    /* Semua kartu kembali 1 kolom di mobile */
+    .cards-grid, .three-col-grid, .single-col-grid { grid-template-columns: 1fr; justify-content: center; } 
+    /* Hobi 2 kolom di mobile */
+    .hobby-grid{ grid-template-columns: repeat(2, 1fr); } 
+    
+    /* Kontak tetap vertikal di mobile */
+    .centered-social-icons {
+        flex-wrap: wrap; /* Ikon akan turun baris jika tidak cukup ruang */
+        gap: 20px;
+    }
+    .contact-info .social-icons a {
+        width: 55px; /* Sedikit lebih kecil di mobile */
+        height: 55px;
+    }
+    .contact-info .social-icons i {
+        font-size: 2rem; /* Ukuran ikon di mobile */
+    }
+    .about-flex-container {
+        grid-template-columns: 1fr; /* Kembali ke 1 kolom di mobile */
+        align-items: center; 
+        text-align: center;
+        padding: 1.5rem;
+    }
+    /* Wadah foto di mobile: Tidak perlu diubah, karena sudah terpusat oleh flexbox di atas */
+    .about-photo-wrapper {
+        margin: 0 auto 1.5rem auto; 
+    }
+    
+    /* Gambar di mobile (sedikit lebih kecil dari desktop) */
+    .about-me-photo {
+        width: 150px; 
+        height: 150px;
+    }
+    /* Keahlian kembali ke list vertikal di mobile */
+    .skills-list-inline {
+        flex-direction: column; 
+        gap: 0.5rem; 
+        align-items: center; /* Pusatkan item list */
+    }
+}
